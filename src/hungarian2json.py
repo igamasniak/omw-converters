@@ -1,6 +1,8 @@
 import os
 import xml.etree.ElementTree as ET
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.common import IliResolver, build_output, make_synset, save_output
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -100,7 +102,7 @@ def convert_to_json(raw_path=RAW_PATH, cili_path='data/cili.tsv'):
         id3 = syn.findtext('ID3') or ''
         offset = id3.split('-')[1] if id3.startswith('ENG30-') else ''
         synsets[synset_id] = make_synset(synset_id, pos, ili.get(offset, pos, '30'),
-                                         syn.findtext('DEF') or '', [syn.findtext('USAGE')],
+                                         syn.findtext('DEF') or '', [u.text for u in syn.findall('USAGE')],
                                          syn.findtext('DOMAIN') or '', read_relations(syn))
 
         if (syn.findtext('NL') or '').strip().lower() != 'yes':

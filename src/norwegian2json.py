@@ -43,7 +43,7 @@ META = {
     'label': 'Norwegian Wordnet - Bokmål',
     'language': 'nb',
     'email': 'iga.masniak@ens.psl.eu',
-    'license': 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    'license': 'CC BY',
     'version': '1.1.2',
     'dc:creator': 'Arne Martinus Lindstad',
     'dc:contributor': 'Iga Masniak',
